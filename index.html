@@ -1,0 +1,88 @@
+<!DOCTYPE html><html data-framework="game" lang="zh-CN"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>解压枪战</title>
+  <link rel="stylesheet" href="styles.css">
+<!-- gameagent-platform-injection:start -->
+<script>window.injectInfo = { env: "PROD" };</script><script>window.publicPath = "https://render.lingguangobjects.com/p/yuyan/200031800110127860/";</script><script>
+    window.artifactId = "flashgame-4b6683915c664b14";
+    window.artifactVersion = "2";
+    window.trace_id = "21a4629117976409604413779efd0d";
+</script>
+<script>
+(function () {
+  var g = window, defaults = {}, overrides = {};
+  function media() {
+    return Array.prototype.slice.call(document.querySelectorAll('video, audio'));
+  }
+  defaults._gamePause = function () { media().forEach(function (m) { try { m.pause(); } catch (e) {} }); };
+  defaults._gameResume = function () { media().forEach(function (m) { try { var p = m.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }); };
+  defaults._gameMute = function () { media().forEach(function (m) { m.muted = true; }); };
+  defaults._gameUnMute = function () { media().forEach(function (m) { m.muted = false; }); };
+  ['_gamePause', '_gameResume', '_gameMute', '_gameUnMute'].forEach(function (name) {
+    try {
+      Object.defineProperty(g, name, {
+        configurable: true,
+        enumerable: true,
+        get: function () { return overrides[name] || defaults[name]; },
+        set: function (fn) { overrides[name] = fn; }
+      });
+    } catch (e) {
+      if (typeof g[name] !== 'function') g[name] = defaults[name];
+    }
+  });
+})();
+</script>
+<script>
+(function () {
+  var descriptor = Object.getOwnPropertyDescriptor(window, '__gameHarness');
+  if (descriptor && descriptor.value
+      && descriptor.configurable === false && descriptor.writable === false
+      && Object.isFrozen(descriptor.value)
+      && ['markPlayable', 'reportState', 'state', 'snapshot', 'history'].every(
+        function (name) { return typeof descriptor.value[name] === 'function'; }
+      )) return;
+  var state = 'waiting', gameplay = {}, reports = [];
+  function clone(value) {
+    try { return JSON.parse(JSON.stringify(value)); } catch (e) { return {}; }
+  }
+  var harness = Object.freeze({
+    markPlayable: function () { state = 'playable'; },
+    reportState: function (patch) {
+      if (!patch || Object.prototype.toString.call(patch) !== '[object Object]') return;
+      var clean = clone(patch);
+      Object.keys(clean).slice(0, 64).forEach(function (key) { gameplay[key] = clean[key]; });
+      reports.push(clone(gameplay));
+      if (reports.length > 64) reports.shift();
+    },
+    state: function () { return state; },
+    snapshot: function () { return clone(gameplay); },
+    history: function () { return clone(reports); }
+  });
+  Object.defineProperty(window, '__gameHarness', {
+    value: harness,
+    writable: false,
+    configurable: false,
+    enumerable: false
+  });
+})();
+</script>
+<meta http-equiv="Content-Security-Policy" content="
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: *.alipay.com *.alipayobjects.com *.amap.com *.lingguang.com *.lingguangcontent.com *.lingguangobjects.com;
+  frame-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com *.lingguang.com *.lingguangcontent.com *.lingguangobjects.com;
+  connect-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com *.lingguang.com *.lingguangcontent.com *.lingguangobjects.com;
+  child-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com *.lingguang.com *.lingguangcontent.com *.lingguangobjects.com;
+  object-src 'self' data: blob: *.alipay.com *.alipayobjects.com *.amap.com *.lingguang.com *.lingguangcontent.com *.lingguangobjects.com;
+  base-uri 'self' *.alipay.com *.alipayobjects.com *.amap.com *.lingguang.com *.lingguangcontent.com *.lingguangobjects.com;
+  form-action 'none';
+  upgrade-insecure-requests;
+">
+<!-- gameagent-platform-injection:end -->
+</head>
+<body>
+  <div id="app"></div>
+  <script src="https://render.lingguangobjects.com/p/yuyan/200031800110127860/gameagent-framework.js"></script>
+  <script type="module" src="main.js"></script>
+
+
+</body></html>
