@@ -75,6 +75,7 @@ export class GameEngine {
     this.audio.stopMusic();
     this.audio.pause();
     this.voice.speak("游戏已暂停，单指左滑退出，双击继续");
+    this.render(performance.now());
     this.pushState();
   }
 

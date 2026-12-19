@@ -134,11 +134,22 @@ function pauseGame() {
   if (state !== "playing") return;
   state = "paused";
   engine.pause();
+  setOverlay(`
+    <div class="panel pixel">
+      <h2 class="title small">已暂停</h2>
+      <button id="btn-resume" class="big-btn primary">继续游戏</button>
+      <button id="btn-quit" class="big-btn">退出到主界面</button>
+      <p class="hint">双击继续 · 左滑退出</p>
+    </div>
+  `);
+  document.getElementById("btn-resume").addEventListener("click", (e) => { e.stopPropagation(); resumeGame(); });
+  document.getElementById("btn-quit").addEventListener("click", (e) => { e.stopPropagation(); exitToMenu(); });
 }
 
 function resumeGame() {
   if (state !== "paused") return;
   state = "playing";
+  setOverlay("");
   engine.resume();
 }
 

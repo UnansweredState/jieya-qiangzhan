@@ -30,10 +30,11 @@ export class AudioEngine {
   }
 
   resume() {
-    if (!this._ensure()) return;
+    if (!this._ensure()) return false;
     if (this.ctx.state === "suspended") {
       this.ctx.resume().catch(() => {});
     }
+    return true;
   }
 
   // ---- 基础发声工具 ----

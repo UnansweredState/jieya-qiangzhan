@@ -12,10 +12,11 @@ export class Gestures {
 
   _bind() {
     const el = this.el;
-    el.addEventListener("touchstart", (e) => this._down(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-    el.addEventListener("touchend", (e) => this._up(e.changedTouches[0].clientX, e.changedTouches[0].clientY), { passive: true });
-    el.addEventListener("mousedown", (e) => this._down(e.clientX, e.clientY));
-    el.addEventListener("mouseup", (e) => this._up(e.clientX, e.clientY));
+    const onButton = (e) => e.target.closest && e.target.closest("button");
+    el.addEventListener("touchstart", (e) => { if (onButton(e)) return; this._down(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    el.addEventListener("touchend", (e) => { if (onButton(e)) return; this._up(e.changedTouches[0].clientX, e.changedTouches[0].clientY); }, { passive: true });
+    el.addEventListener("mousedown", (e) => { if (onButton(e)) return; this._down(e.clientX, e.clientY); });
+    el.addEventListener("mouseup", (e) => { if (onButton(e)) return; this._up(e.clientX, e.clientY); });
     window.addEventListener("keydown", (e) => this._key(e));
   }
 
